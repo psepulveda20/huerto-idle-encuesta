@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encuesta Huerto Idle</title>
+<meta name="claude:search" content="Encuesta visual para jugadores de prueba de un juego móvil de granja. Cada pregunta muestra cuatro ideas ilustradas con los personajes y objetos del juego: trabajadores únicos, herramientas especiales, una granja con vida, decoración y formas de pago. Se elige la favorita, se indica si se pagaría por ella y al final se ven los resultados de todos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf6e3,#1b1a14);--ink:light-dark(#2d2516,#f4ecd8);--soft:light-dark(#6b5d42,#c9bc9c);--card:light-dark(#ffffff,#2a281f);--line:light-dark(#eadfc4,#3d3a2c);--sky:light-dark(#bfe6f5,#1e3440);--grass:#79c25a;--grass2:#5ea844;--sun:#ffc53d;--pick:#e8572a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--soft)}
+.hero{background:linear-gradient(var(--sky),var(--sky) 55%,var(--grass) 55%,var(--grass2));padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
+.hero .txt{padding-bottom:clamp(24px,5vw,64px);align-self:center}
+.hero h1{color:#2d2516}
+.hero .lead{color:#3f3523}
+:root[data-theme=dark] .hero h1,:root[data-theme=dark] .hero .lead{color:#f4ecd8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1,:root:not([data-theme=light]) .hero .lead{color:#f4ecd8}}
+.farm{position:relative;height:clamp(240px,34vw,380px)}
+.farm img{position:absolute;bottom:0;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}
+.sun{position:absolute;right:8%;top:6%;width:70px;height:70px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 14px rgba(255,197,61,.25)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.steps a{background:#fff;color:#2d2516;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:500;font-size:15px}
+.steps a.done{background:#2d2516;color:#fff}
+section.q{border-top:1px solid var(--line)}
+.qhead{margin-bottom:18px}
+.num{font-weight:600;color:var(--pick);font-size:15px;margin-bottom:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:3px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.opt:hover{transform:translateY(-3px)}
+.opt:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
+.opt[aria-pressed=true]{border-color:var(--pick);box-shadow:0 8px 0 -2px var(--pick)}
+.opt .body{padding:14px 16px 16px}
+.opt b{display:block;font-size:19px;line-height:1.2;margin-bottom:4px}
+.opt span.d{color:var(--soft);font-size:15px;line-height:1.4;display:block}
+.opt .tag{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:light-dark(#fff1d6,#3d3420);color:light-dark(#8a5a00,#ffd27a)}
+.opt[aria-pressed=true] .tick{opacity:1}
+.favb{display:none;margin:0 0 6px;font-size:13px;font-weight:700;color:light-dark(#8a5a00,#ffd27a)}
+.opt.fav .favb{display:block}
+.tick{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:var(--pick);color:#fff;display:grid;place-items:center;font-weight:700;opacity:0;transition:opacity .15s;z-index:3}
+.sc{position:relative;height:190px;background:linear-gradient(#cdeefa,#cdeefa 50%,var(--grass) 50%,var(--grass2));overflow:hidden}
+.sc img{position:absolute;bottom:14px}
+.chip{position:absolute;background:#fff;color:#2d2516;border-radius:12px;padding:6px 12px;font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center;box-shadow:0 3px 0 rgba(0,0,0,.12);z-index:2}
+.chip img{position:static;height:20px;width:auto}
+.bubble{position:absolute;background:#fff;color:#2d2516;border-radius:16px;padding:4px 12px;font-weight:700;font-size:20px;box-shadow:0 3px 0 rgba(0,0,0,.12);z-index:2}
+.bubble:after{content:"";position:absolute;left:18px;bottom:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.aura{position:absolute;left:50%;bottom:10px;width:190px;height:190px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,80,.95),rgba(255,214,80,.35) 60%,transparent)}
+.spark{position:absolute;color:#fff7c2;font-size:22px;text-shadow:0 0 6px #ffb800;z-index:2}
+.gold{filter:drop-shadow(0 0 6px #ffcf33) drop-shadow(0 0 2px #ffcf33) saturate(1.2)}
+.autumn{filter:sepia(.35) hue-rotate(-25deg) saturate(1.5)}
+.night{background:linear-gradient(#24324f,#24324f 50%,#3f6b3a 50%,#335a30)}
+.night img{filter:brightness(.75) saturate(.8)}
+.rain{position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 14px,rgba(200,225,255,.45) 14px 16px);z-index:1}
+.moon{position:absolute;right:22px;top:16px;width:34px;height:34px;border-radius:50%;box-shadow:-9px 4px 0 0 #fff3c0}
+.rainbow{position:absolute;left:50%;bottom:70px;width:200px;height:100px;transform:translateX(-50%);border-radius:200px 200px 0 0;background:radial-gradient(circle at 50% 100%,transparent 52%,#7fd3ff 52% 58%,#8ee07a 58% 64%,#ffe066 64% 70%,#ff9f43 70% 76%,#ff6b6b 76% 82%,transparent 82%)}
+.panel{position:absolute;inset:16px;background:#fff;border-radius:16px;color:#2d2516;padding:12px;display:flex;flex-direction:column;gap:8px;justify-content:center;z-index:1}
+.track{display:flex;gap:6px;align-items:center}
+.track i{flex:1;height:34px;border-radius:9px;background:#f1e6cc;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600}
+.track i.on{background:var(--sun)}
+.price{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:600;background:#fff6e0;border-radius:12px;padding:8px 12px;font-size:15px}
+.price img{position:static;height:34px}
+.play{width:62px;height:62px;border-radius:50%;background:#2d2516;margin:0 auto;display:grid;place-items:center}
+.play:before{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.phone{position:absolute;left:50%;top:14px;bottom:-30px;width:118px;transform:translateX(-50%);border-radius:20px;background:#2d2516;padding:8px;z-index:1}
+.phone div{height:100%;border-radius:13px;background:linear-gradient(#cdeefa 45%,var(--grass) 45%);position:relative;overflow:hidden}
+.phone img{height:70px;bottom:24px;left:50%;transform:translateX(-50%)}
+.swatch{position:absolute;bottom:0;top:0;width:33.4%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}
+.swatch img{position:static;height:90px}
+.swatch em{position:absolute;top:10px;font-style:normal;font-weight:600;font-size:14px;background:#fff;color:#2d2516;border-radius:999px;padding:4px 12px}
+.pay{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.pay strong{font-weight:600;margin-right:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:inherit;font-weight:500;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible,.send:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+.final{background:#2d2516;color:#fdf6e3}
+.final .lead{color:#d9ceb3}
+.final .seg button{color:#fdf6e3;border-color:#5a4e36}
+.final .seg button[aria-pressed=true]{background:#fdf6e3;color:#2d2516;border-color:#fdf6e3}
+label{display:block;font-weight:600;margin:18px 0 8px}
+textarea{width:100%;min-height:110px;font:16px/1.5 Fredoka,system-ui,sans-serif;border-radius:16px;border:2px solid #5a4e36;background:#3a3122;color:#fdf6e3;padding:12px}
+textarea:focus-visible{outline:3px solid var(--pick)}
+.send{font:inherit;font-weight:700;font-size:19px;min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--pick);color:#fff;cursor:pointer;margin-top:22px}
+.send:disabled{opacity:.5;cursor:default}
+#msg{margin-top:12px;min-height:24px;color:#ffd27a}
+.note{font-size:14px;color:var(--soft)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px}
+.res h3{margin:0 0 10px;font-size:19px}
+.row{margin-bottom:10px}
+.row div{display:flex;justify-content:space-between;font-size:15px;gap:10px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--pick);border-radius:6px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bob{animation:bob 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="txt">
+      <h1>¿Qué haría tu granja única?</h1>
+      <p class="lead">Estamos diseñando Huerto Idle. En cada pregunta toca las ideas que te gusten (puedes elegir varias) y dinos si pagarías por tu favorita. Son 5 preguntas, unos 3 minutos.</p>
+      <nav class="steps" id="steps"></nav>
+    </div>
+    <div class="farm" aria-hidden="true">
+      <div class="sun"></div>
+      <img src="img/well.png" alt="" style="left:2%;height:42%">
+      <img src="img/tomato.png" alt="" style="left:22%;height:30%">
+      <img src="img/corn.png" alt="" style="left:34%;height:42%">
+      <img src="img/farmer_work.png" alt="" style="left:44%;height:62%">
+      <img src="img/sprinkler.png" alt="" style="left:64%;height:34%">
+      <img src="img/cook.png" alt="" style="left:72%;height:56%">
+      <img src="img/bush.png" alt="" style="left:88%;height:24%">
+    </div>
+  </div>
+</header>
+
+<main id="qs"></main>
+
+<section class="band final" id="fin">
+  <div class="wrap">
+    <h2>Casi terminamos</h2>
+    <p class="lead">Dos datos más nos ayudan a diseñar bien. La edad importa: las tiendas tienen reglas especiales de compras para menores.</p>
+    <label id="lEdad">¿Cuántos años tienes?</label>
+    <div class="seg" role="group" aria-labelledby="lEdad" id="edad"></div>
+    <label for="comentario">¿Qué más te gustaría ver en tu granja? (opcional)</label>
+    <textarea id="comentario" maxlength="600" placeholder="Por ejemplo: que los trabajadores celebren cuando completo un pedido"></textarea>
+    <button class="send" id="send" disabled>Enviar mis respuestas</button>
+    <div id="msg" role="status"></div>
+  </div>
+</section>
+
+<section class="band" id="resultados" hidden>
+  <div class="wrap">
+    <div class="qhead"><h2>Lo que eligen los jugadores</h2><p class="lead" id="resTotal"></p></div>
+    <div class="res" id="res"></div>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script>
+{
+const img = (n, s, c) => `<img src="img/${n}.png" alt=""${c ? ` class="${c}"` : ''} style="${s || ''}">`;
+const chick = (x, b, flip) => `<svg viewBox="0 0 40 36" style="position:absolute;left:${x};bottom:${b};width:44px;${flip ? 'transform:scaleX(-1);' : ''}z-index:2" aria-hidden="true"><ellipse cx="20" cy="34" rx="12" ry="2.5" fill="rgba(0,0,0,.15)"/><circle cx="18" cy="20" r="13" fill="#ffd84d"/><circle cx="27" cy="12" r="8" fill="#ffd84d"/><circle cx="29" cy="11" r="1.6" fill="#2d2516"/><path d="M34 13l5 2-5 2z" fill="#ff8f1f"/><path d="M10 19q-6-4-2 4" fill="#f5c400"/><path d="M15 32v3M21 32v3" stroke="#ff8f1f" stroke-width="2"/></svg>`;
+const mid = 'left:50%;transform:translateX(-50%);';
+
+const Q = [
+  { id: 'q1', t: 'Trabajadores únicos', p: 'Hoy todos los trabajadores se ven iguales. ¿Qué los haría tuyos?', o: [
+    { id: 'traje', b: 'Trajes y estilos', d: 'Ropa de temporada, sombreros y colores para cada trabajador.', tag: 'Se ve en la granja',
+      s: () => img('farmer', 'left:14%;height:150px') + img('farmer', 'left:52%;height:150px', 'autumn') + '<span class="chip" style="right:10px;top:10px">Traje de otoño</span>' },
+    { id: 'personalidad', b: 'Personalidad propia', d: 'Cada uno tiene manías: canta al regar, baila al cosechar, duerme la siesta.', tag: 'Animaciones nuevas',
+      s: () => img('farmer', 'left:10%;height:150px') + '<span class="bubble bob" style="left:22%;top:12px">♪ ♫</span>' + img('cook', 'left:54%;height:150px') + '<span class="bubble" style="left:66%;top:20px;font-size:16px">Zzz</span>' },
+    { id: 'rareza', b: 'Rarezas que brillan', d: 'Los trabajadores de grado S llegan con brillo, estrellas y una entrada especial.', tag: 'Para los mejores',
+      s: () => '<div class="aura"></div>' + img('keeper', mid + 'height:150px') + '<span class="spark" style="left:26%;top:30px">✦</span><span class="spark" style="right:24%;top:56px">✦</span><span class="spark" style="left:32%;top:100px;font-size:16px">✦</span><span class="chip" style="left:10px;top:10px">Grado S</span>' },
+    { id: 'mascota', b: 'Una mascota que lo sigue', d: 'Un pollito, un gato o un perro que acompaña a tu trabajador favorito.', tag: 'Compañía',
+      s: () => img('farmer_walk', 'left:22%;height:150px') + chick('64%', '14px', true) },
+  ]},
+  { id: 'q2', t: 'Herramientas especiales', p: 'El granjero usa una azada sencilla. ¿Qué herramienta querrías darle?', o: [
+    { id: 'dorada', b: 'Herramienta dorada', d: 'Solo se ve más bonita: brilla y deja chispas al trabajar. No cambia la velocidad.', tag: 'Solo estética',
+      s: () => img('farmer_work', mid + 'height:150px', 'gold') + '<span class="spark" style="left:24%;bottom:30px">✦</span><span class="spark" style="left:34%;bottom:64px;font-size:15px">✦</span>' },
+    { id: 'rapida', b: 'Herramienta más rápida', d: 'Trabaja un 25 % más rápido en esa granja mientras la lleve.', tag: 'Da ventaja',
+      s: () => img('farmer_work', mid + 'height:150px') + `<span class="chip" style="right:10px;top:10px">${img('speed')}+25 %</span>` },
+    { id: 'coleccion', b: 'Colección en una vitrina', d: 'Cada herramienta que consigues se exhibe en la sala y la cambias cuando quieras.', tag: 'Coleccionar',
+      s: () => img('shelf', 'left:8%;height:120px') + img('farmer', 'left:56%;height:150px') + '<span class="chip" style="left:10px;top:10px">4 de 12</span>' },
+    { id: 'magica', b: 'Herramienta mágica por un rato', d: 'Una regadera arcoíris que hace crecer todo el doble durante 1 hora.', tag: 'Temporal',
+      s: () => '<div class="rainbow"></div>' + img('sprinkler', mid + 'height:110px') + '<span class="chip" style="right:10px;top:10px">1:00:00</span>' },
+  ]},
+  { id: 'q3', t: 'Una granja con vida', p: 'Mientras miras la pantalla, ¿qué te gustaría que pasara?', o: [
+    { id: 'sorpresas', b: 'Sorpresas que tocas', d: 'Un pollito se escapa, aparece un cofre: tócalos a tiempo y ganas monedas.', tag: 'Para jugar al mirar',
+      s: () => img('tomato', 'left:8%;height:80px') + chick('42%', '18px') + `<span class="chip bob" style="left:38%;top:40px">${img('coin')}+50</span>` + img('farmer_walk', 'left:66%;height:130px') },
+    { id: 'clima', b: 'Día, noche y clima', d: 'Anochece, llueve y riega gratis, salen luciérnagas. La granja cambia con la hora real.', tag: 'Ambiente', cls: 'night',
+      s: () => '<div class="moon"></div><div class="rain"></div>' + img('farmer', 'left:16%;height:140px') + img('corn', 'left:58%;height:110px') },
+    { id: 'clientes', b: 'Clientes que visitan', d: 'Llegan vecinos a buscar sus pedidos y se ponen contentos al recibirlos.', tag: 'Personajes nuevos',
+      s: () => img('keeper', 'left:10%;height:140px') + img('cook', 'left:52%;height:140px') + `<span class="bubble" style="left:56%;top:10px;display:flex;align-items:center;gap:4px">${img('tomato', 'position:static;height:26px')}×5</span>` },
+    { id: 'animales', b: 'Animales de granja', d: 'Gallinas, vacas y ovejas que pasean y dan huevos, leche y lana.', tag: 'Más producción',
+      s: () => chick('8%', '20px') + chick('24%', '40px', true) + chick('40%', '14px') + img('farmer', 'left:62%;height:140px') },
+  ]},
+  { id: 'q4', t: 'Decorar a tu gusto', p: 'Tu granja debería verse distinta a la de cualquier otro. ¿Cómo prefieres decorarla?', o: [
+    { id: 'libre', b: 'Objeto a objeto', d: 'Pones flores, cercas, faroles y bancos donde quieras, casilla a casilla.', tag: 'Libertad total',
+      s: () => img('bush', 'left:4%;height:60px') + img('trellis', 'left:22%;height:110px') + img('pot', 'left:46%;height:80px') + img('bench', 'left:66%;height:70px') },
+    { id: 'temas', b: 'Packs de temporada', d: 'Un toque y la granja entera cambia: otoño, verano o fiesta.', tag: 'Rápido',
+      s: () => `<div class="swatch" style="left:0;background:linear-gradient(#ffd9a8 50%,#c9873e 50%)"><em>Otoño</em>${img('bush', '', 'autumn')}</div><div class="swatch" style="left:33.3%;background:linear-gradient(#bfe6f5 50%,#f1d79a 50%)"><em>Verano</em>${img('pond')}</div><div class="swatch" style="left:66.6%;background:linear-gradient(#ffd1e3 50%,#8fcf6e 50%)"><em>Fiesta</em>${img('pot')}</div>` },
+    { id: 'beneficio', b: 'Decoración que ayuda', d: 'Una fuente o una estatua que, además de bonita, sube el ánimo del equipo.', tag: 'Bonita y útil',
+      s: () => img('pond', mid + 'height:110px') + `<span class="chip" style="right:10px;top:10px">${img('mood')}+5 % ánimo</span>` },
+    { id: 'mostrar', b: 'Mostrar tu granja', d: 'Visitas las granjas de otros jugadores, dejas un corazón y ellos visitan la tuya.', tag: 'Social',
+      s: () => `<div class="phone"><div>${img('farmer')}</div></div><span class="chip" style="right:12px;top:14px">♥ 128</span>` },
+  ]},
+  { id: 'q5', t: 'Cómo prefieres pagar', p: 'Si un día gastaras dinero en el juego, ¿qué forma te parecería más justa?', o: [
+    { id: 'pase', b: 'Pase de temporada', d: 'Un precio por mes: completas tareas y desbloqueas premios en un camino.', tag: 'Precio fijo',
+      s: () => '<div class="panel"><div class="track"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i>4</i><i>5</i></div><div class="track"><i>Traje</i><i>Gemas</i><i>Mascota</i></div></div>' },
+    { id: 'packs', b: 'Packs con precio claro', d: 'Sabes exactamente qué te llevas antes de pagar. Nada al azar.', tag: 'Sin sorpresas',
+      s: () => `<div class="panel"><div class="price">${img('gem')}<span>500 gemas</span><span>US$ 4,99</span></div><div class="price">${img('farmer', 'height:40px')}<span>Traje de otoño</span><span>US$ 1,99</span></div></div>` },
+    { id: 'anuncio', b: 'Ver un anuncio a cambio', d: 'Ves un anuncio solo si quieres y recibes gemas. Nunca te interrumpen.', tag: 'Gratis',
+      s: () => `<div class="panel"><div class="play"></div><div class="price" style="justify-content:center">${img('gem', 'height:28px')}+5 gemas</div></div>` },
+    { id: 'unico', b: 'Un solo pago, para siempre', d: 'Pagas una vez: sin anuncios y un regalo de bienvenida.', tag: 'Una vez',
+      s: () => `<div class="panel" style="align-items:center;text-align:center"><div style="font-size:30px;font-weight:700;line-height:1.1">Sin anuncios</div><div class="price">${img('gem', 'height:28px')}+200 gemas de regalo</div></div>` },
+  ]},
+];
+const PAY = [['no', 'No'], ['quiza', 'Quizá'], ['si', 'Sí']];
+const EDAD = [['menos13', 'Menos de 13'], ['13a17', '13 a 17'], ['18a34', '18 a 34'], ['35mas', '35 o más']];
+const $ = id => document.getElementById(id);
+const SHEET_URL = window.ENCUESTA_SHEET_URL || '';   // config.js: URL de la Hoja de Google (README.md)
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const local = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
+const VID = local('encuesta_id') || (local('encuesta_id', crypto.randomUUID()), local('encuesta_id')) || crypto.randomUUID();   // anónimo: reenviar actualiza la misma fila
+
+const st = Object.assign({ pick: {}, pay: {}, edad: '' }, window.claude?.hot?.data ?? {});
+for (const k in st.pick) if (!Array.isArray(st.pick[k])) st.pick[k] = st.pick[k] ? [st.pick[k]] : [];   // versión anterior: una sola opción
+const picks = q => st.pick[q] ||= [];
+window.claude?.hot?.snapshot(() => ({ pick: st.pick, pay: st.pay, edad: st.edad, comentario: $('comentario').value }));
+let db = null, me = null, saving = false, sent = !!(SHEET_URL && local('encuesta_enviada'));
+
+$('qs').innerHTML = Q.map((q, i) => `
+<section class="band q" id="${q.id}"><div class="wrap">
+  <div class="qhead"><div class="num">Pregunta ${i + 1} de ${Q.length}</div><h2>${q.t}</h2><p class="lead">${q.p}</p><p class="note">Puedes elegir varias. La primera que toques es tu favorita.</p></div>
+  <div class="opts">${shuffle([...q.o]).map(o => `
+    <button class="opt" data-q="${q.id}" data-o="${o.id}" aria-pressed="false">
+      <div class="sc ${o.cls || ''}"><span class="tick" aria-hidden="true">✓</span>${o.s()}</div>
+      <div class="body"><span class="favb">★ Favorita</span><b>${o.b}</b><span class="d">${o.d}</span><span class="tag">${o.tag}</span></div>
+    </button>`).join('')}</div>
+  <div class="pay"><strong>¿Pagarías por tu favorita?</strong><div class="seg" role="group" aria-label="¿Pagarías por tu favorita? Pregunta ${i + 1}">${PAY.map(([v, l]) => `<button data-pay="${q.id}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div></div>
+  ${q.id === 'q5' ? '<p class="note" style="margin-top:14px">No habrá cajas sorpresa pagadas: siempre sabrás qué compras.</p>' : ''}
+</div></section>`).join('');
+$('edad').innerHTML = EDAD.map(([v, l]) => `<button data-edad="${v}" aria-pressed="false">${l}</button>`).join('');
+if (st.comentario) $('comentario').value = st.comentario;
+
+function paint() {
+  document.querySelectorAll('[data-o]').forEach(b => {
+    const p = picks(b.dataset.q);
+    b.setAttribute('aria-pressed', p.includes(b.dataset.o));
+    b.classList.toggle('fav', p.length > 1 && p[0] === b.dataset.o);   // con una sola ya se entiende
+  });
+  document.querySelectorAll('[data-pay]').forEach(b => b.setAttribute('aria-pressed', st.pay[b.dataset.pay] === b.dataset.v));
+  document.querySelectorAll('[data-edad]').forEach(b => b.setAttribute('aria-pressed', st.edad === b.dataset.edad));
+  $('steps').innerHTML = Q.map((q, i) => `<a href="#${q.id}" class="${picks(q.id).length ? 'done' : ''}">${i + 1}. ${q.t}</a>`).join('');
+  const faltan = Q.filter(q => !picks(q.id).length).length;
+  $('send').disabled = faltan > 0 || !st.edad || saving;
+  if (!sent && !saving) $('msg').textContent = faltan ? `Te ${faltan === 1 ? 'falta 1 pregunta' : `faltan ${faltan} preguntas`} por elegir.` : st.edad ? '' : 'Elige tu edad para enviar.';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-o],[data-pay],[data-edad]');
+  if (!b) return;
+  if (b.dataset.o) { const p = picks(b.dataset.q), i = p.indexOf(b.dataset.o); i >= 0 ? p.splice(i, 1) : p.push(b.dataset.o); }
+  else if (b.dataset.pay) st.pay[b.dataset.pay] = b.dataset.v;
+  else st.edad = b.dataset.edad;
+  paint();
+});
+
+function summary() {
+  return Q.map(q => `${q.t}: ${picks(q.id).map(id => q.o.find(o => o.id === id)?.b).join(' + ') || '-'} (pagaría: ${PAY.find(p => p[0] === st.pay[q.id])?.[1] || '-'})`).join('\n')
+    + `\nEdad: ${EDAD.find(e => e[0] === st.edad)?.[1] || '-'}\nComentario: ${$('comentario').value.trim() || '-'}`;
+}
+const payload = () => ({ id: VID, pick: Object.fromEntries(Q.map(q => [q.id, picks(q.id).join(',')])), pay: { ...st.pay }, edad: st.edad, comentario: $('comentario').value.trim().slice(0, 600) });
+const thanks = () => { sent = true; $('send').textContent = 'Actualizar mis respuestas'; $('msg').textContent = '¡Gracias! Tus respuestas están guardadas. Puedes cambiarlas y volver a enviar.'; };
+
+async function sheetResults() {
+  try { const r = await (await fetch(SHEET_URL)).json(); show(r.total, (q, o) => r.q?.[q]?.[o] || 0, q => r.si?.[q] || 0); } catch {}
+}
+
+$('send').addEventListener('click', async () => {
+  if (SHEET_URL) {
+    // text/plain y no-cors: Apps Script no responde a la consulta previa de CORS; la respuesta no se puede leer, los resultados sí (GET).
+    saving = true; paint(); $('msg').textContent = 'Guardando…';
+    try { await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload()) }); local('encuesta_enviada', '1'); thanks(); setTimeout(sheetResults, 1500); }
+    catch { $('msg').textContent = 'No se pudo guardar. Revisa la conexión y vuelve a intentarlo.'; }
+    saving = false; paint();
+    return;
+  }
+  if (!db || !me) {
+    // Sin guardado (sesión cerrada o invitado de fuera de la organización): que pueda mandar sus respuestas a mano.
+    try { await navigator.clipboard.writeText(summary()); $('msg').textContent = 'Aquí no se pueden guardar. Copiamos tus respuestas: pégalas en un mensaje a quien te pasó la encuesta.'; }
+    catch { $('msg').textContent = 'Aquí no se pueden guardar. Haz una captura de pantalla y envíala a quien te pasó la encuesta.'; }
+    return;
+  }
+  saving = true; paint(); $('msg').textContent = 'Guardando…';
+  try {
+    await db.doc('votes/' + me).set({ ...Object.fromEntries(Q.map(q => [q.id, [...picks(q.id)]])), pay: { ...st.pay }, edad: st.edad, comentario: $('comentario').value.trim().slice(0, 600), at: Date.now() });
+    thanks();
+    if (lastDocs) results(lastDocs);
+  } catch { $('msg').textContent = 'No se pudo guardar. Revisa la conexión y vuelve a intentarlo.'; }
+  saving = false; paint();
+});
+
+let lastDocs = null;
+function results(docs) {
+  lastDocs = docs;
+  const rows = docs.map(d => d.data());
+  show(rows.length, (q, o) => rows.filter(r => [].concat(r[q] || []).includes(o)).length, q => rows.filter(r => r.pay?.[q] === 'si').length);
+}
+
+/// count(pregunta, opción) = personas que la eligieron; si(pregunta) = personas que pagarían por su favorita.
+function show(total, count, paySi) {
+  if (!sent || !total) return;
+  $('resultados').hidden = false;
+  $('resTotal').textContent = `${total} ${total === 1 ? 'persona ha respondido' : 'personas han respondido'}. Cada una puede elegir varias ideas, así que los porcentajes suman más de 100 %.`;
+  $('res').innerHTML = Q.map(q => {
+    const tot = Math.max(1, total), n = q.o.map(o => count(q.id, o.id));
+    const si = paySi(q.id);
+    return `<div><h3>${q.t}</h3>${q.o.map((o, i) => `<div class="row"><div><span>${o.b}</span><span>${Math.round(n[i] / tot * 100)} %</span></div><div class="bar"><i style="width:${n[i] / tot * 100}%"></i></div></div>`).join('')}<p class="note">${Math.round(si / tot * 100)} % pagaría por su favorita.</p></div>`;
+  }).join('');
+}
+
+paint();
+if (SHEET_URL) {   // repositorio público: la Hoja de Google guarda los votos
+  if (sent) { $('send').textContent = 'Actualizar mis respuestas'; sheetResults(); }
+} else (async () => {
+  try {
+    const [d, u] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')]);
+    if (!d || !u) return;
+    db = d; me = await u.id();
+    const mine = await db.doc('votes/' + me).get();
+    if (mine.exists) {
+      sent = true; $('send').textContent = 'Actualizar mis respuestas';
+      if (!Object.keys(st.pick).length) {
+        const v = mine.data();
+        Q.forEach(q => { if (v[q.id]) st.pick[q.id] = [].concat(v[q.id]); });
+        st.pay = { ...(v.pay || {}) }; st.edad = v.edad || ''; $('comentario').value = v.comentario || '';
+      }
+      $('msg').textContent = 'Ya habías respondido. Puedes cambiar tus elecciones.';
+    }
+    paint();
+    db.collection('votes').onSnapshot(s => results(s.docs), () => {});
+  } catch { db = null; }
+})();
+}
+</script>
+</body>
+</html>
